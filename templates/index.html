@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chess ML Studio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="left-panel">
+        <h1>♟ Chess ML Pro</h1>
+        <div id="board"></div>
+    </div>
+
+    <div class="right-panel">
+        <h3 id="status">White to Move</h3>
+        <div id="loader" style="display: none;">Thinking... 🤖</div>
+        <h3 id="difficulty-label">Difficulty: Advanced</h3>
+
+        <h2>Controls</h2>
+        <div class="btn-group">
+            <button onclick="newGame()">New Game</button>
+            <button onclick="undoMove()">↩ Undo</button>
+        </div>
+
+        <h2>Select Difficulty</h2>
+        <div class="btn-group">
+            <button class="diff-btn" onclick="setDifficulty('Beginner', this)">Beginner</button>
+            <button class="diff-btn" onclick="setDifficulty('Intermediate', this)">Intermediate</button>
+            <button class="diff-btn active" onclick="setDifficulty('Advanced', this)">Advanced</button>
+            <button class="diff-btn" onclick="setDifficulty('Expert', this)">Expert</button>
+            <button class="diff-btn" onclick="setDifficulty('Master', this)">Master</button>
+            <button class="diff-btn" onclick="setDifficulty('ML AI', this)">ML AI</button>
+        </div>
+
+        <h2>Move History</h2>
+        <div id="moves"></div>
+
+        <h2>Captured Material</h2>
+        <div class="captured-box" id="whiteCaptured">White Captured: </div>
+        <div class="captured-box" id="blackCaptured">Black Captured: </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script src="https://unpkg.com/@chrisoakman/chessboardjs@1.0.0/dist/chessboard-1.0.0.min.js"></script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
